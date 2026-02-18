@@ -1,8 +1,12 @@
+# i used chatgpt to help me conceptually understand what the issue was and where it specifically was 
+# i looked at stack overflow to understand how to center the roulette grid
+
 import random
 from typing import List, Optional
 from time import sleep
 import time
 import sys
+import shutil #added this line of code (AnnaRose)
 
 from casino.types import GameContext
 from casino.utils import clear_screen, cprint, cinput, display_topbar
@@ -47,10 +51,10 @@ def refresh_roulette_topbar(ctx: GameContext) -> None:
     sys.stdout.flush()
 
 
-STANDARD_AMERICAN_ROULETTE_WHEEL = [
-    ("0", "green", 0, 13),
-    ("28", "black", 0, 16),
-    ("9", "red", 0, 19),
+STANDARD_AMERICAN_ROULETTE_WHEEL = [ #edit some of these lines of code to make the spacing better (AnnaRose)
+    ("0", "green", 0, 26),
+    ("28", "black", 0, 28),
+    ("9", "red", 0, 30),
     ("26", "black", 1, 24),
     ("30", "red", 2, 26),
     ("11", "black", 3, 27),
@@ -66,10 +70,10 @@ STANDARD_AMERICAN_ROULETTE_WHEEL = [
     ("24", "black", 13, 27),
     ("36", "red", 14, 26),
     ("13", "black", 15, 24),
-    ("1", "red", 16, 19),
-    ("00", "green", 16, 16),
-    ("27", "red", 16, 13),
-    ("10", "black", 16, 10),
+    ("1", "red", 16, 30),
+    ("00", "green", 16, 28),
+    ("27", "red", 16, 26),
+    ("10", "black", 16, 24),
     ("25", "red", 15, 7),
     ("29", "black", 14, 6),
     ("12", "red", 13, 4),
@@ -85,7 +89,7 @@ STANDARD_AMERICAN_ROULETTE_WHEEL = [
     ("23", "red", 3, 5),
     ("35", "black", 2, 6),
     ("14", "red", 1, 8),
-    ("2", "black", 0, 10)
+    ("2", "black", 0, 24)
 ]
 
 ROULETTE_TABLE = """
@@ -218,8 +222,11 @@ class Roulette:
             else:
                 ROULETTE_GRID[row][col] = f"\x1b[41m\x1b[97m{num_str}\x1b[0m"
 
-        for row in ROULETTE_GRID:
-            print("".join(row))
+        for row in ROULETTE_GRID: 
+            fixing_grid = "".join(row)# added this lines of code (AnnaRose)
+            print(fixing_grid.center(shutil.get_terminal_size().columns + 28)) # added this line of code (AnnaRose)
+     
+            
 
     def wheel_animation(self, ctx: GameContext, sequence, sec_btwn_spins: float = SEC_BTWN_SPIN) -> None:
         for num in sequence:
